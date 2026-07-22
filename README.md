@@ -74,8 +74,14 @@ npm run pages:dev
 
 ## 参考リンク
 
-- [AWS BuilderCards 公式](https://aws.amazon.com/jp/builders-flash/202503/buildercards-v2/)
+- [AWS BuilderCards 公式](https://aws.amazon.com/jp/builders-flash/202509/builder-cards-2nd-edition/)
 - [JAWS-UG 佐賀](https://jawsug-saga.connpass.com/)
+
+## 謝辞
+
+- [楽しみながら学べる AWS BuilderCards の遊び方、そして日本語化に込めた思い](https://aws.amazon.com/jp/builders-flash/202405/japanese-builder-cards/)
+- [AWS BuilderCards 2nd Edition 完全ガイド (Zenn - issy)](https://zenn.dev/issy/articles/zenn-aws-buildercards)
+- [AWS BuilderCards 2nd Edition の遊び方](https://aws.amazon.com/jp/builders-flash/202509/builder-cards-2nd-edition/)
 
 ## ライセンス
 
