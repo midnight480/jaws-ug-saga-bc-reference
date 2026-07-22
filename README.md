@@ -1,0 +1,71 @@
+# AWS BuilderCards v2 初心者リファレンス
+
+AWS BuilderCards v2 を初めてプレイする人向けのリファレンスサイトです。カード一覧、おすすめの組み合わせ、初心者ガイドを提供します。
+
+## 技術スタック
+
+- [Astro](https://astro.build/) - 静的サイトジェネレーター
+- [Tailwind CSS](https://tailwindcss.com/) - ユーティリティファースト CSS
+- [Cloudflare Pages](https://pages.cloudflare.com/) - ホスティング
+
+## ローカル開発
+
+```bash
+npm install
+npm run dev
+```
+
+http://localhost:4321 でサイトが起動します。
+
+## ビルド
+
+```bash
+npm run build
+```
+
+`dist/` ディレクトリに静的ファイルが生成されます。
+
+## デプロイ
+
+Cloudflare Pages にデプロイします。
+
+- ビルドコマンド: `npm run build`
+- 出力ディレクトリ: `dist/`
+- Node.js バージョン: 18 以上
+
+## ディレクトリ構造
+
+```
+├── public/
+│   └── icons/          # AWS サービスアイコン (SVG)
+├── src/
+│   ├── components/     # 共通コンポーネント
+│   ├── data/           # カード・コンボ・パターンデータ
+│   ├── layouts/        # ページレイアウト
+│   ├── pages/          # ページ (index, cards, cheatsheet, guide)
+│   └── styles/         # グローバル CSS
+├── astro.config.mjs
+├── tailwind.config.mjs
+├── wrangler.toml       # Cloudflare Pages 設定
+└── package.json
+```
+
+## ページ構成
+
+| ページ | パス | 内容 |
+|--------|------|------|
+| ホーム | `/` | サイト概要、ナビゲーション |
+| カード一覧 | `/cards/` | 36サービスカードをカテゴリ別に表示 |
+| チートシート | `/cheatsheet/` | EC2/Lambda/S3を軸としたおすすめコンボ |
+| 初心者ガイド | `/guide/` | ゲームの流れ、戦略ヒント |
+
+## 参考リンク
+
+- [AWS BuilderCards 公式](https://aws.amazon.com/jp/builders-flash/202503/buildercards-v2/)
+- [JAWS-UG 佐賀](https://jaws-ug-saga.doorkeeper.jp/)
+
+## ライセンス
+
+このリポジトリのコードは MIT ライセンスで提供されています。
+
+AWS サービスアイコンは [AWS Architecture Icons](https://aws.amazon.com/jp/architecture/icons/) の利用規約に従います。

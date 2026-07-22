@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import { hubCards } from '../data/combos';
+import { patterns } from '../data/patterns';
+
+const hubColors: Record<string, string> = {
+  ec2: 'border-l-[#ed7100] bg-gradient-to-r from-orange-50 to-white',
+  lambda: 'border-l-[#ed7100] bg-gradient-to-r from-amber-50 to-white',
+  s3: 'border-l-[#7aa116] bg-gradient-to-r from-green-50 to-white',
+};
+
+const hubHeaderColors: Record<string, string> = {
+  ec2: 'from-[#ed7100] to-[#f28c33]',
+  lambda: 'from-[#d96500] to-[#ed7100]',
+  s3: 'from-[#5f8210] to-[#7aa116]',
+};
+---
+
+<BaseLayout title="チートシート">
+  <div class="mb-6">
+    <h1 class="text-2xl md:text-3xl font-bold mb-2">迷ったらこの組み合わせ<span class="text-[#ff9900]">。</span></h1>
+    <p class="text-gray-600 text-sm md:text-base">軸カード3枚から考える ─ EC2（8枚）・Lambda（6枚）・S3（4枚）を中心に</p>
+  </div>
+
+  <!-- Hub Card Sections -->
+  <div class="grid gap-6 lg:grid-cols-3 mb-12">
+    {hubCards.map((hub) => (
+      <section
+        class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col"
+        data-testid={`hub-${hub.id}`}
+      >
+        {/* Hub Header */}
+        <div class={`bg-gradient-to-r ${hubHeaderColors[hub.id]} text-white p-4`}>
+          <div class="flex items-center gap-3">
+            <div class="bg-white/20 rounded-lg p-1 border border-white/40">
+              <ServiceIcon name={hub.icon} size={36} />
+            </div>
+            <div>
+              <h2 class="text-lg font-bold">{hub.name}</h2>
+              <p class="text-xs opacity-90">{hub.count}枚 ─ {hub.id === 'ec2' ? '最多。堅実に積む軸' : hub.id === 'lambda' ? '相手を選ばない万能軸' : '何にでも繋がる受け皿'}</p>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-gray-500 px-4 pt-3 pb-2 border-b border-gray-100 bg-gray-50">
+          {hub.subtitle}
+        </p>
+
+        {/* Combo List */}
+        <div class="p-3 flex flex-col gap-2 flex-1">
+          {hub.combos.map((combo) => (
+            <div class="flex items-start gap-2 rounded-lg p-2 hover:bg-gray-50 transition-colors">
+              <div class="flex flex-wrap gap-1 flex-shrink-0 pt-0.5">
+                {combo.services.map((service, sIdx) => (
+                  <>
+                    <span class="inline-flex items-center gap-1 bg-white border border-gray-200 rounded px-1.5 py-0.5">
+                      <ServiceIcon name={service.icon} size={18} />
+                      <span class="text-[11px] font-medium whitespace-nowrap">{service.name}</span>
+                    </span>
+                    {sIdx < combo.services.length - 1 && (
+                      <span class="text-gray-400 text-xs self-center">+</span>
+                    )}
+                  </>
+                ))}
+              </div>
+              <p class="text-xs text-gray-600 leading-relaxed mt-0.5">{combo.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <!-- Architecture Patterns -->
+  <section class="mb-12">
+    <h2 class="text-xl font-bold mb-2">🏗️ 定番アーキテクチャ 5構成</h2>
+    <p class="text-gray-600 text-sm mb-4">この並びを目指せば迷わない ─ 左から右へトラフィックが流れるイメージ</p>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
+      {patterns.map((pattern) => (
+        <div class="bg-white rounded-xl border border-gray-200 p-4" data-testid={`pattern-${pattern.id}`}>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+            <h3 class="font-bold text-sm whitespace-nowrap min-w-[120px]">{pattern.name}</h3>
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 flex-1">
+              {pattern.flow.map((step, idx) => (
+                <>
+                  <span class="flex-shrink-0 inline-flex items-center gap-1 bg-blue-50 text-blue-800 border border-blue-200 rounded-lg px-2 py-1">
+                    <ServiceIcon name={step.icon} size={18} />
+                    <span class="text-xs font-medium whitespace-nowrap">{step.name}</span>
+                  </span>
+                  {idx < pattern.flow.length - 1 && (
+                    <span class="text-gray-400 flex-shrink-0 text-sm">→</span>
+                  )}
+                </>
+              ))}
+            </div>
+          </div>
+          <p class="text-xs text-gray-500 mt-2">{pattern.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Cost Cards (Support) -->
+  <section>
+    <h2 class="text-xl font-bold mb-2">★ 補助カード（コストあり）</h2>
+    <p class="text-gray-600 text-sm mb-4">
+      構成に後乗せして価値を高める。コストを払う分、強い効果を持つ上級枠。
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* EC2 Auto Scaling */}
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+        <div class="flex items-center gap-3 mb-2">
+          <ServiceIcon name="Arch_Amazon-EC2-Auto-Scaling_64.svg" size={32} />
+          <div>
+            <p class="font-bold text-sm">EC2 Auto Scaling</p>
+            <p class="text-xs text-gray-500">★2枚</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-600 mb-2">EC2の台数を自動で増減。ELBとセットで真価を発揮</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="inline-flex items-center gap-1 bg-white border border-gray-200 rounded px-1.5 py-0.5">
+            <ServiceIcon name="Arch_Amazon-EC2_64.svg" size={16} />
+            <span class="text-[11px] font-medium">EC2</span>
+          </span>
+          <span class="text-gray-400 text-xs self-center">+</span>
+          <span class="inline-flex items-center gap-1 bg-white border border-gray-200 rounded px-1.5 py-0.5">
+            <ServiceIcon name="Arch_Elastic-Load-Balancing_64.svg" size={16} />
+            <span class="text-[11px] font-medium">ELB</span>
+          </span>
+        </div>
+      </div>
+
+      {/* Systems Manager */}
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+        <div class="flex items-center gap-3 mb-2">
+          <ServiceIcon name="Arch_AWS-Systems-Manager_64.svg" size={32} />
+          <div>
+            <p class="font-bold text-sm">AWS Systems Manager</p>
+            <p class="text-xs text-gray-500">★3枚</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-600 mb-2">SSHレスで安全に運用管理。EC2系構成の運用強化と相性◎</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="inline-flex items-center gap-1 bg-white border border-gray-200 rounded px-1.5 py-0.5">
+            <ServiceIcon name="Arch_Amazon-EC2_64.svg" size={16} />
+            <span class="text-[11px] font-medium">EC2</span>
+          </span>
+          <span class="text-gray-400 text-xs self-center">+</span>
+          <span class="inline-flex items-center gap-1 bg-white border border-gray-200 rounded px-1.5 py-0.5">
+            <ServiceIcon name="Arch_Amazon-Virtual-Private-Cloud_64.svg" size={16} />
+            <span class="text-[11px] font-medium">VPC</span>
+          </span>
+        </div>
+      </div>
+
+      {/* Well-Architected Tool */}
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+        <div class="flex items-center gap-3 mb-2">
+          <ServiceIcon name="Arch_AWS-Well-Architected-Tool_64.svg" size={32} />
+          <div>
+            <p class="font-bold text-sm">Well-Architected Tool</p>
+            <p class="text-xs text-gray-500">★2枚</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-600 mb-2">Well-Architectedカード（勝利点）獲得を見据えた終盤の一手</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="inline-flex items-center gap-1 bg-white border border-gray-200 rounded px-1.5 py-0.5">
+            <ServiceIcon name="Arch_Amazon-CloudWatch_64.svg" size={16} />
+            <span class="text-[11px] font-medium">CloudWatch</span>
+          </span>
+          <span class="text-gray-400 text-xs self-center">+</span>
+          <span class="inline-flex items-center gap-1 bg-white border border-gray-200 rounded px-1.5 py-0.5">
+            <ServiceIcon name="Arch_AWS-CloudTrail_64.svg" size={16} />
+            <span class="text-[11px] font-medium">CloudTrail</span>
+          </span>
+        </div>
+      </div>
+
+      {/* Cloud Financial Management */}
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+        <div class="flex items-center gap-3 mb-2">
+          <ServiceIcon name="Arch_AWS-Cost-Explorer_64.svg" size={32} />
+          <div>
+            <p class="font-bold text-sm">Cloud Financial Mgmt</p>
+            <p class="text-xs text-gray-500">★2枚</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-600 mb-2">コスト最適化。クレジット面を支える</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="inline-flex items-center gap-1 bg-white border border-gray-200 rounded px-1.5 py-0.5">
+            <ServiceIcon name="Arch_Amazon-EC2_64.svg" size={16} />
+            <span class="text-[11px] font-medium">EC2</span>
+          </span>
+          <span class="text-gray-400 text-xs self-center">+</span>
+          <span class="inline-flex items-center gap-1 bg-white border border-gray-200 rounded px-1.5 py-0.5">
+            <ServiceIcon name="Arch_Amazon-EC2-Auto-Scaling_64.svg" size={16} />
+            <span class="text-[11px] font-medium">Auto Scaling</span>
+          </span>
+        </div>
+      </div>
+
+      {/* CDK */}
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+        <div class="flex items-center gap-3 mb-2">
+          <ServiceIcon name="Arch_AWS-Cloud-Development-Kit_64.svg" size={32} />
+          <div>
+            <p class="font-bold text-sm">AWS CDK</p>
+            <p class="text-xs text-gray-500">★3枚</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-600">IaC。どの構成にも合わせやすい汎用枠</p>
+      </div>
+
+      {/* CloudFormation */}
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+        <div class="flex items-center gap-3 mb-2">
+          <ServiceIcon name="Arch_AWS-CloudFormation_64.svg" size={32} />
+          <div>
+            <p class="font-bold text-sm">AWS CloudFormation</p>
+            <p class="text-xs text-gray-500">★2枚</p>
+          </div>
+        </div>
+        <p class="text-xs text-gray-600">テンプレートで構成をコード化。どの構成にも合う</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

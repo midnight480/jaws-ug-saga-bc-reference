@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import { cards, categoryLabels, categoryColors, type Category, getTotalCards } from '../data/cards';
+
+const categories = Object.keys(categoryLabels) as Category[];
+const totalCards = getTotalCards();
+---
+
+<BaseLayout title="全カード一覧">
+  <h1 class="text-2xl md:text-3xl font-bold mb-2">全カード一覧</h1>
+  <p class="text-gray-600 mb-6">36サービス・合計{totalCards}枚のBuilderカードをカテゴリ別に表示</p>
+
+  <!-- Deck Composition Bar -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-8" data-testid="deck-composition">
+    <h2 class="text-sm font-bold text-gray-700 mb-3">デッキ構成</h2>
+    <div class="flex rounded-lg overflow-hidden h-8 text-xs font-bold text-white">
+      <div class="bg-blue-500 flex items-center justify-center" style="width: 28%">
+        Starter 40
+      </div>
+      <div class="bg-orange-500 flex items-center justify-center" style="width: 63.5%">
+        Builder 91
+      </div>
+      <div class="bg-green-500 flex items-center justify-center" style="width: 8.5%">
+        WA 12
+      </div>
+    </div>
+    <div class="flex justify-between text-xs text-gray-500 mt-2">
+      <span>合計 143枚（Starterは配布済み）</span>
+      <span>Builder + WA = 103枚が場に並ぶ</span>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="flex flex-wrap gap-3 text-xs text-gray-600 mb-6">
+    <span class="flex items-center gap-1">
+      <span class="inline-block w-3 h-3 bg-yellow-400 rounded-full"></span> ★ = コストカード（手番に追加コスト発生）
+    </span>
+  </div>
+
+  <!-- Category Sections -->
+  <div class="space-y-8" data-testid="card-grid">
+    {categories.map((category) => {
+      const categoryCards = cards.filter((c) => c.category === category);
+      if (categoryCards.length === 0) return null;
+      const color = categoryColors[category];
+      return (
+        <section>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-3 h-3 rounded-full" style={`background-color: ${color}`}></span>
+            <h2 class="text-lg font-bold" style={`color: ${color}`}>
+              {categoryLabels[category]}
+            </h2>
+            <span class="text-xs text-gray-500">({categoryCards.length}サービス)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {categoryCards.map((card) => (
+              <div
+                class="flex items-center gap-3 bg-white rounded-lg border border-gray-200 p-3 hover:shadow-sm transition-shadow"
+                data-testid={`card-${card.id}`}
+              >
+                {card.icon ? (
+                  <ServiceIcon name={card.icon} size={40} />
+                ) : (
+                  <div class="w-10 h-10 rounded bg-gray-100 flex items-center justify-center text-lg">📦</div>
+                )}
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-1">
+                    <span class="font-medium text-sm truncate">{card.name}</span>
+                    {card.hasCost && <span class="text-yellow-500 text-xs" title="コストカード">★</span>}
+                  </div>
+                  <div class="flex items-center gap-2 text-xs text-gray-500 mt-0.5">
+                    <span>{card.count}枚</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

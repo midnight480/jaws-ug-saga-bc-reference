@@ -1,0 +1,100 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'AWS BuilderCards v2 初心者リファレンス - JAWS-UG佐賀' } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'ホーム' },
+  { href: '/cards/', label: 'カード一覧' },
+  { href: '/cheatsheet/', label: 'チートシート' },
+  { href: '/guide/', label: '初心者ガイド' },
+];
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | BuilderCards v2 Reference</title>
+    <link rel="icon" type="image/svg+xml" href="/icons/Arch_AWS-Cloud-Development-Kit_64.svg" />
+  </head>
+  <body class="min-h-screen flex flex-col bg-gray-50 text-gray-900">
+    <header class="bg-gray-900 text-white sticky top-0 z-50 shadow-md">
+      <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between" data-testid="main-nav">
+        <a href="/" class="font-bold text-lg hover:text-orange-300 transition-colors" data-testid="nav-home">
+          🃏 BuilderCards v2
+        </a>
+        <button
+          id="menu-toggle"
+          class="md:hidden p-2 rounded hover:bg-gray-700"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+          data-testid="menu-toggle"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <ul id="nav-menu" class="hidden md:flex gap-6 text-sm" data-testid="nav-links">
+          {navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class={`hover:text-orange-300 transition-colors ${currentPath === link.href ? 'text-orange-400 font-semibold' : ''}`}
+                data-testid={`nav-${link.href.replace(/\//g, '') || 'home'}`}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <ul id="mobile-menu" class="hidden md:hidden px-4 pb-3 space-y-2 text-sm">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class={`block py-1 hover:text-orange-300 transition-colors ${currentPath === link.href ? 'text-orange-400 font-semibold' : ''}`}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </header>
+
+    <main class="flex-1 max-w-6xl mx-auto px-4 py-8 w-full">
+      <slot />
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 text-sm py-6">
+      <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
+        <p>AWS BuilderCards v2 初心者リファレンス</p>
+        <p>Made with ♠ by JAWS-UG 佐賀</p>
+        <p class="text-xs text-gray-500">
+          AWS アイコンは
+          <a href="https://aws.amazon.com/jp/architecture/icons/" class="underline hover:text-gray-300" target="_blank" rel="noopener">
+            AWS Architecture Icons
+          </a>
+          を使用しています
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      toggle?.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        menu?.classList.toggle('hidden');
+      });
+    </script>
+  </body>
+</html>

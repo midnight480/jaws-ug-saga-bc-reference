@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="ホーム">
+  <section class="text-center py-12 md:py-20">
+    <h1 class="text-3xl md:text-5xl font-bold mb-4 text-gray-900">
+      AWS BuilderCards v2<br class="md:hidden" /> 初心者リファレンス
+    </h1>
+    <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+      カードの組み合わせに迷ったら、ここを見ればOK。<br />
+      36種・144枚のカードを使いこなして、アーキテクチャを組み立てよう。
+    </p>
+    <div class="flex flex-wrap justify-center gap-2 text-sm text-gray-500 mb-12">
+      <span class="bg-gray-200 rounded-full px-3 py-1">全36サービス</span>
+      <span class="bg-gray-200 rounded-full px-3 py-1">144枚</span>
+      <span class="bg-gray-200 rounded-full px-3 py-1">10カテゴリ</span>
+    </div>
+  </section>
+
+  <section class="grid md:grid-cols-3 gap-6 mb-16" data-testid="nav-cards">
+    <a
+      href="/cards/"
+      class="group block bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md hover:border-aws-compute transition-all"
+      data-testid="link-cards"
+    >
+      <div class="text-3xl mb-3">📋</div>
+      <h2 class="text-xl font-bold mb-2 group-hover:text-aws-compute transition-colors">全カード一覧</h2>
+      <p class="text-sm text-gray-600">36サービスカードをカテゴリ別に一覧。枚数・クレジット・コストカードを確認。</p>
+    </a>
+    <a
+      href="/cheatsheet/"
+      class="group block bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md hover:border-aws-integration transition-all"
+      data-testid="link-cheatsheet"
+    >
+      <div class="text-3xl mb-3">🔗</div>
+      <h2 class="text-xl font-bold mb-2 group-hover:text-aws-integration transition-colors">チートシート</h2>
+      <p class="text-sm text-gray-600">迷ったらこの組み合わせ。EC2・Lambda・S3を中心としたコンボ集。</p>
+    </a>
+    <a
+      href="/guide/"
+      class="group block bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md hover:border-aws-analytics transition-all"
+      data-testid="link-guide"
+    >
+      <div class="text-3xl mb-3">📖</div>
+      <h2 class="text-xl font-bold mb-2 group-hover:text-aws-analytics transition-colors">初心者ガイド</h2>
+      <p class="text-sm text-gray-600">ゲームの流れ、カードの種類、初心者向け戦略ヒントをまとめて解説。</p>
+    </a>
+  </section>
+
+  <section class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 md:p-8 mb-12">
+    <h2 class="text-xl font-bold mb-4">BuilderCards v2 とは？</h2>
+    <div class="space-y-3 text-gray-700 text-sm md:text-base">
+      <p>
+        AWS BuilderCards は、AWSサービスの組み合わせを学べるカードゲームです。
+        プレイヤーはクレジットを使ってサービスカードを獲得し、アーキテクチャを構築してポイントを競います。
+      </p>
+      <p>デッキは3種類のカードで構成されています：</p>
+      <div class="grid sm:grid-cols-3 gap-4 mt-4">
+        <div class="bg-blue-50 rounded-lg p-4">
+          <p class="font-bold text-blue-900">Starter カード</p>
+          <p class="text-2xl font-bold text-blue-600">40枚</p>
+          <p class="text-xs text-blue-700 mt-1">各プレイヤーの初期手札</p>
+        </div>
+        <div class="bg-orange-50 rounded-lg p-4">
+          <p class="font-bold text-orange-900">Builder カード</p>
+          <p class="text-2xl font-bold text-orange-600">91枚</p>
+          <p class="text-xs text-orange-700 mt-1">サービスカード（メインのデッキ）</p>
+        </div>
+        <div class="bg-green-50 rounded-lg p-4">
+          <p class="font-bold text-green-900">Well-Architected カード</p>
+          <p class="text-2xl font-bold text-green-600">12枚</p>
+          <p class="text-xs text-green-700 mt-1">ボーナスポイント獲得</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+}
+
+const { name, size = 32 } = Astro.props;
+---
+
+<img
+  src={`/icons/${name}`}
+  alt=""
+  width={size}
+  height={size}
+  class="inline-block"
+  loading="lazy"
+/>
