@@ -29,9 +29,22 @@ npm run build
 
 Cloudflare Pages にデプロイします。
 
+```bash
+npm run deploy
+```
+
+初回は Cloudflare のプロジェクト作成を求められます。以降は同コマンドで更新されます。
+
 - ビルドコマンド: `npm run build`
 - 出力ディレクトリ: `dist/`
 - Node.js バージョン: 18 以上
+
+ローカルで Cloudflare Pages 環境を試す場合:
+
+```bash
+npm run build
+npm run pages:dev
+```
 
 ## ディレクトリ構造
 
