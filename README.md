@@ -75,7 +75,7 @@ npm run pages:dev
 ## 参考リンク
 
 - [AWS BuilderCards 公式](https://aws.amazon.com/jp/builders-flash/202503/buildercards-v2/)
-- [JAWS-UG 佐賀](https://jaws-ug-saga.doorkeeper.jp/)
+- [JAWS-UG 佐賀](https://jawsug-saga.connpass.com/)
 
 ## ライセンス
 
