@@ -82,6 +82,7 @@ npm run pages:dev
 - [楽しみながら学べる AWS BuilderCards の遊び方、そして日本語化に込めた思い](https://aws.amazon.com/jp/builders-flash/202405/japanese-builder-cards/)
 - [AWS BuilderCards 2nd Edition 完全ガイド (Zenn - issy)](https://zenn.dev/issy/articles/zenn-aws-buildercards)
 - [AWS BuilderCards 2nd Edition の遊び方](https://aws.amazon.com/jp/builders-flash/202509/builder-cards-2nd-edition/)
+- [JAWS-UG AWS BuilderCards 日本語化プロジェクト](https://github.com/jaws-ug/AWS-BuilderCards-Japanese)
 
 ## ライセンス
 
